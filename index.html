@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gather × Netenrich, Inc. | AI Research Results Preview</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400;1,9..144,600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root {
+  --mars-blue: #003DA5;
+  --mars-red: #C8102E;
+  --teal: #0ABAB5;
+  --deep: #0A1E33;
+  --gold: #F5A623;
+  --coral: #FF6B6B;
+  --violet: #7C5CFC;
+  --surface: #F4F5F7;
+  --card: #FFFFFF;
+  --text: #0F1A2A;
+  --text2: #556377;
+  --border: rgba(15,26,42,0.07);
+  --sh: 0 1px 3px rgba(0,0,0,0.04), 0 4px 24px rgba(0,0,0,0.06);
+  --sh-hover: 0 4px 32px rgba(0,0,0,0.1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--card);-webkit-font-smoothing:antialiased;}
+
+/* ═══ HERO ═══ */
+.hero{
+  min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;
+  background:var(--deep);
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 55% 55% at 75% 25%, rgba(200,16,46,0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 45% 50% at 25% 75%, rgba(10,186,181,0.14) 0%, transparent 65%),
+    radial-gradient(ellipse 30% 30% at 50% 50%, rgba(124,92,252,0.06) 0%, transparent 50%);
+}
+.hero-grid-bg{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size:48px 48px;
+  mask-image:radial-gradient(ellipse 60% 60% at 50% 50%, black 10%, transparent 80%);
+}
+.hero-inner{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:140px 48px 100px;width:100%;}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,0.07);backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,0.1);border-radius:100px;
+  padding:7px 18px;font-size:12px;font-weight:600;color:rgba(255,255,255,0.8);
+  letter-spacing:1px;text-transform:uppercase;margin-bottom:28px;
+  animation:fadeUp .7s ease both;
+}
+.hero-badge .dot{width:6px;height:6px;background:var(--teal);border-radius:50%;animation:pulse 2s ease infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(1.5);}}
+.hero h1{
+  font-family:'Fraunces',serif;font-size:clamp(38px,5.2vw,68px);font-weight:700;
+  line-height:1.08;color:#fff;max-width:800px;margin-bottom:20px;
+  animation:fadeUp .7s ease .1s both;
+}
+.hero h1 em{font-style:italic;color:var(--teal);}
+.hero-sub{font-size:18px;line-height:1.65;color:rgba(255,255,255,0.6);max-width:540px;margin-bottom:44px;animation:fadeUp .7s ease .2s both;}
+.hero-stats{display:flex;gap:44px;animation:fadeUp .7s ease .3s both;}
+.hero-stat .num{font-family:'Fraunces',serif;font-size:34px;font-weight:700;color:#fff;}
+.hero-stat .lbl{font-size:12px;color:rgba(255,255,255,0.45);margin-top:3px;letter-spacing:.3px;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+
+/* ═══ SECTIONS ═══ */
+section{padding:88px 48px;}
+.container{max-width:1200px;margin:0 auto;}
+.s-label{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--teal);margin-bottom:10px;}
+.s-title{font-family:'Fraunces',serif;font-size:clamp(26px,3.2vw,40px);font-weight:700;line-height:1.15;margin-bottom:12px;}
+.s-desc{font-size:16px;line-height:1.65;color:var(--text2);max-width:600px;margin-bottom:48px;}
+
+/* ═══ STUDY SECTIONS ═══ */
+.study-section{border-bottom:1px solid var(--border);}
+.study-section:nth-child(odd){background:var(--surface);}
+.study-header{display:flex;align-items:flex-start;gap:16px;margin-bottom:36px;}
+.study-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.study-header h2{font-family:'Fraunces',serif;font-size:28px;font-weight:700;line-height:1.2;}
+.study-header .study-tag{font-size:12px;font-weight:600;color:var(--teal);letter-spacing:.5px;margin-top:4px;}
+.study-intro{font-size:15px;line-height:1.7;color:var(--text2);max-width:700px;margin-bottom:40px;}
+
+/* ═══ DATA CARDS & GRIDS ═══ */
+.data-grid{display:grid;gap:24px;}
+.data-grid.g2{grid-template-columns:1fr 1fr;}
+.data-grid.g3{grid-template-columns:1fr 1fr 1fr;}
+.data-grid.g4{grid-template-columns:1fr 1fr 1fr 1fr;}
+
+.card{
+  background:var(--card);border-radius:16px;padding:28px 24px;
+  border:1px solid var(--border);transition:transform .3s, box-shadow .3s;
+}
+.card:hover{transform:translateY(-3px);box-shadow:var(--sh-hover);}
+.card-label{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text2);opacity:.6;margin-bottom:12px;}
+.card h4{font-size:15px;font-weight:600;margin-bottom:4px;}
+
+/* chart containers */
+.chart-wrap{position:relative;width:100%;aspect-ratio:16/10;}
+.chart-wrap canvas{width:100%!important;height:100%!important;}
+.chart-wrap-sq{position:relative;width:100%;aspect-ratio:1/1;}
+.chart-wrap-sq canvas{width:100%!important;height:100%!important;}
+
+/* KPI row */
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px;}
+.kpi{background:var(--card);border-radius:12px;padding:20px;border:1px solid var(--border);text-align:center;}
+.kpi .val{font-family:'Fraunces',serif;font-size:28px;font-weight:700;}
+.kpi .lbl{font-size:11px;color:var(--text2);margin-top:2px;letter-spacing:.3px;}
+
+/* Verbatim quotes */
+.verbatim-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px;}
+.verbatim{
+  background:var(--card);border-radius:12px;padding:20px 22px;
+  border-left:3px solid var(--teal);border-top:1px solid var(--border);
+  border-right:1px solid var(--border);border-bottom:1px solid var(--border);
+  font-size:14px;line-height:1.6;color:var(--text);font-style:italic;
+}
+.verbatim .v-meta{font-style:normal;font-size:11px;color:var(--text2);margin-top:8px;font-weight:600;}
+
+/* Perceptual map */
+.perceptual-map{
+  position:relative;width:100%;aspect-ratio:1.4/1;
+  background:var(--card);border-radius:16px;border:1px solid var(--border);
+  overflow:hidden;
+}
+.pm-axis-x,.pm-axis-y{position:absolute;background:var(--border);}
+.pm-axis-x{width:80%;height:1px;top:50%;left:10%;}
+.pm-axis-y{width:1px;height:80%;top:10%;left:50%;}
+.pm-label{position:absolute;font-size:10px;font-weight:600;color:var(--text2);letter-spacing:1px;text-transform:uppercase;}
+.pm-label.top{top:6%;left:50%;transform:translateX(-50%);}
+.pm-label.bottom{bottom:6%;left:50%;transform:translateX(-50%);}
+.pm-label.left{left:4%;top:50%;transform:translateY(-50%) rotate(-90deg);}
+.pm-label.right{right:4%;top:50%;transform:translateY(-50%) rotate(90deg);}
+.pm-dot{
+  position:absolute;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:700;color:#fff;cursor:default;
+  transition:transform .3s;
+}
+.pm-dot:hover{transform:scale(1.15);}
+.pm-dot-label{
+  position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%);
+  white-space:nowrap;font-size:10px;font-weight:600;color:var(--text);
+}
+
+/* Occasion heatmap */
+.heatmap-table{width:100%;border-collapse:separate;border-spacing:3px;margin-top:16px;}
+.heatmap-table th{font-size:10px;font-weight:600;color:var(--text2);letter-spacing:.5px;text-transform:uppercase;padding:8px 6px;text-align:center;}
+.heatmap-table th:first-child{text-align:left;}
+.heatmap-table td{text-align:center;padding:10px 6px;border-radius:8px;font-size:12px;font-weight:600;color:#fff;min-width:60px;}
+.heatmap-table td:first-child{text-align:left;color:var(--text);font-weight:500;background:transparent!important;font-size:13px;}
+
+/* Bar list */
+.bar-list{display:flex;flex-direction:column;gap:12px;margin-top:8px;}
+.bar-item{display:flex;align-items:center;gap:12px;}
+.bar-item .bar-label{font-size:13px;font-weight:500;width:140px;flex-shrink:0;text-align:right;}
+.bar-track{flex:1;height:24px;background:var(--surface);border-radius:6px;overflow:hidden;position:relative;}
+.bar-fill{height:100%;border-radius:6px;display:flex;align-items:center;padding-left:8px;font-size:11px;font-weight:700;color:#fff;transition:width 1s ease;}
+
+/* Segment tags */
+.seg-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+.seg-tag{font-size:11px;font-weight:600;padding:5px 14px;border-radius:100px;background:rgba(10,186,181,0.08);color:var(--teal);border:1px solid rgba(10,186,181,0.15);}
+
+/* ═══ ADVANTAGE ═══ */
+.adv-section{background:var(--deep);color:#fff;position:relative;overflow:hidden;}
+.adv-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 50% 50% at 80% 50%, rgba(10,186,181,0.06) 0%, transparent 70%);}
+.adv-section .s-title{color:#fff;}
+.adv-section .s-desc{color:rgba(255,255,255,0.55);}
+.adv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px;position:relative;}
+.adv-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:28px 24px;backdrop-filter:blur(8px);transition:background .3s,border-color .3s;}
+.adv-card:hover{background:rgba(255,255,255,0.07);border-color:rgba(10,186,181,0.25);}
+.adv-card .adv-n{font-family:'Fraunces',serif;font-size:28px;font-weight:700;color:var(--teal);margin-bottom:10px;}
+.adv-card h4{font-size:15px;font-weight:600;margin-bottom:6px;}
+.adv-card p{font-size:13px;line-height:1.6;color:rgba(255,255,255,0.5);}
+
+/* ═══ CTA ═══ */
+.cta{text-align:center;padding:88px 48px;background:var(--surface);}
+.cta .s-title{max-width:550px;margin:0 auto 12px;}
+.cta .s-desc{max-width:440px;margin:0 auto 36px;}
+.cta-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg,var(--mars-blue),var(--teal));
+  color:#fff;font-size:15px;font-weight:600;padding:14px 32px;
+  border-radius:100px;text-decoration:none;border:none;cursor:pointer;
+  font-family:inherit;transition:transform .3s,box-shadow .3s;
+}
+.cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,61,165,0.25);}
+.cta-btn svg{width:16px;height:16px;}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:900px){
+  section{padding:64px 20px;}
+  .hero-inner{padding:100px 20px 60px;}
+  .data-grid.g2,.data-grid.g3,.data-grid.g4{grid-template-columns:1fr;}
+  .kpi-row{grid-template-columns:1fr 1fr;}
+  .verbatim-grid{grid-template-columns:1fr;}
+  .adv-grid{grid-template-columns:1fr;}
+  .hero-stats{flex-wrap:wrap;gap:28px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-badge"><span class="dot"></span> Netenrich, Inc. Marketing Team · Research Preview</div>
+    <h1>What <em>real buyer insights</em> look like from Gather</h1>
+    <p class="hero-sub">Netenrich operates at the intersection of AI-driven security operations and IT ops — a space where buyers are skeptical, evaluation cycles are complex, and competitive messaging blurs together. These synthetic results preview the depth of insight Gather delivers in just 7 days.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">5 studies</div><div class="lbl">Scoped for Netenrich, Inc.</div></div>
+      <div class="hero-stat"><div class="num">n=300–500</div><div class="lbl">Per study</div></div>
+      <div class="hero-stat"><div class="num">7 days</div><div class="lbl">Kick-off to delivery</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 1: MESSAGING CONCEPT TESTING
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section" style="background:var(--surface);">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(0,61,165,0.08);">🧪</div>
+      <div>
+        <h2>Messaging & Positioning Concept Test</h2>
+        <div class="study-tag">Adaptive Resolution Intelligence™ Value Prop Validation · n=347 · 4 Concepts Tested</div>
+      </div>
+    </div>
+    <p class="study-intro">Four messaging concepts for Netenrich's Resolution Intelligence Cloud™ platform were tested with IT security decision-makers (Director+ level). Respondents engaged in adaptive dialogues that probed initial comprehension, differentiation from Arctic Wolf, Securonix, and Exabeam, perceived value, and willingness to request a demo.</p>
+
+    <!-- KPIs -->
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--mars-blue);">73%</div><div class="lbl">Top Concept Clarity</div></div>
+      <div class="kpi"><div class="val" style="color:var(--teal);">4.1/5</div><div class="lbl">Avg. Demo Intent</div></div>
+      <div class="kpi"><div class="val" style="color:var(--gold);">58%</div><div class="lbl">Clear Differentiation</div></div>
+      <div class="kpi"><div class="val" style="color:var(--coral);">3,214</div><div class="lbl">Verbatim Responses</div></div>
+    </div>
+
+    <div class="data-grid g2">
+      <div class="card">
+        <div class="card-label">Concept Scorecard — Messaging Variants</div>
+        <div class="chart-wrap"><canvas id="c1_concept"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Demo Intent Distribution by Concept</div>
+        <div class="chart-wrap"><canvas id="c1_intent"></canvas></div>
+      </div>
+    </div>
+
+    <!-- Barrier Analysis -->
+    <div class="card" style="margin-top:24px;">
+      <div class="card-label">Top Comprehension & Conversion Barriers (% of Respondents Citing)</div>
+      <div class="bar-list">
+        <div class="bar-item"><span class="bar-label">"AI" feels generic</span><div class="bar-track"><div class="bar-fill" style="width:52%;background:var(--mars-red);">52%</div></div></div>
+        <div class="bar-item"><span class="bar-label">Unclear vs. SIEM</span><div class="bar-track"><div class="bar-fill" style="width:41%;background:var(--coral);">41%</div></div></div>
+        <div class="bar-item"><span class="bar-label">Vendor fatigue</span><div class="bar-track"><div class="bar-fill" style="width:37%;background:var(--gold);">37%</div></div></div>
+        <div class="bar-item"><span class="bar-label">Pricing opacity</span><div class="bar-track"><div class="bar-fill" style="width:29%;background:var(--teal);">29%</div></div></div>
+        <div class="bar-item"><span class="bar-label">Integration concerns</span><div class="bar-track"><div class="bar-fill" style="width:23%;background:var(--violet);">23%</div></div></div>
+      </div>
+    </div>
+
+    <div class="verbatim-grid">
+      <div class="verbatim">"The 'Resolution Intelligence' framing actually clicked for me. It's not just another detection tool — it implies you close the loop. That's the gap I live in every day."<div class="v-meta">— Dir. Security Ops, Mid-Market SaaS, Concept A</div></div>
+      <div class="verbatim">"Every vendor says 'AI-powered.' I need to see what the AI actually does differently. Show me the resolution workflow, not another dashboard screenshot."<div class="v-meta">— CISO, Healthcare, Concept B</div></div>
+      <div class="verbatim">"I'm already running Splunk and CrowdStrike. If Netenrich sits on top and actually reduces my team's ticket backlog, that's a conversation worth having. But the messaging doesn't make that clear enough."<div class="v-meta">— VP IT, Financial Services, Concept C</div></div>
+      <div class="verbatim">"The 'operate with fewer headaches' angle is the most honest thing I've read from a cybersecurity vendor in years. Lead with the operational pain, not the threat landscape fear."<div class="v-meta">— Security Architect, Retail, Concept D</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 2: BRAND SENTIMENT & COMPETITIVE TRACKING
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(200,16,46,0.08);">💬</div>
+      <div>
+        <h2>Brand Perception & Competitive Landscape</h2>
+        <div class="study-tag">SecOps Vendor Perception Study · n=489 · 8 Vendors Tracked</div>
+      </div>
+    </div>
+    <p class="study-intro">Security and IT operations buyers described their perception of Netenrich alongside Arctic Wolf, Securonix, Exabeam, Palo Alto XSIAM, Chronicle (Google), Microsoft Sentinel, and Splunk through spontaneous word association, competitive trade-off exercises, and trust-mapping dialogues. Sentiment was scored at the response level.</p>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--teal);">+19</div><div class="lbl">Netenrich Net Sentiment</div></div>
+      <div class="kpi"><div class="val" style="color:var(--mars-blue);">+47</div><div class="lbl">CrowdStrike Net Sent.</div></div>
+      <div class="kpi"><div class="val" style="color:var(--gold);">34%</div><div class="lbl">Unaided Awareness</div></div>
+      <div class="kpi"><div class="val" style="color:var(--coral);">3.4×</div><div class="lbl">Richer vs. Survey Data</div></div>
+    </div>
+
+    <div class="data-grid g2">
+      <!-- Perceptual Map -->
+      <div class="card">
+        <div class="card-label">Perceptual Map — SecOps Vendor Landscape</div>
+        <div class="perceptual-map" id="percMap">
+          <div class="pm-axis-x"></div>
+          <div class="pm-axis-y"></div>
+          <div class="pm-label top">Proactive / Autonomous</div>
+          <div class="pm-label bottom">Reactive / Manual</div>
+          <div class="pm-label left">Point Solution</div>
+          <div class="pm-label right">Platform Play</div>
+        </div>
+      </div>
+      <!-- Emotional Territory -->
+      <div class="card">
+        <div class="card-label">Buyer Perception Dimensions</div>
+        <div class="chart-wrap"><canvas id="c2_radar"></canvas></div>
+      </div>
+    </div>
+
+    <!-- Sentiment Over Time -->
+    <div class="card" style="margin-top:24px;">
+      <div class="card-label">Awareness & Consideration Trend — Quarterly Indexed</div>
+      <div class="chart-wrap"><canvas id="c2_trend"></canvas></div>
+    </div>
+
+    <div class="verbatim-grid">
+      <div class="verbatim">"Netenrich is one of those names I keep seeing in analyst briefings but I haven't pulled the trigger on a demo yet. They feel credible but not urgent."<div class="v-meta">— Dir. IT Ops, Manufacturing, Spontaneous Association</div></div>
+      <div class="verbatim">"Arctic Wolf is who I think of first for managed detection and response. Netenrich feels more like the ops layer — which is actually what I need more, if I'm being honest."<div class="v-meta">— CISO, Mid-Market Tech, Competitive Trade-off</div></div>
+      <div class="verbatim">"If Palo Alto is the enterprise fortress and CrowdStrike is the fighter jet, Netenrich feels more like the air traffic controller. That's valuable — they just need to own that story louder."<div class="v-meta">— VP Security, Insurance, Brand Personification</div></div>
+      <div class="verbatim">"I trust Splunk because I've spent a decade with it. I'd switch to something like Netenrich if my team could get to resolution 3× faster — but trust takes time in this space."<div class="v-meta">— Security Eng. Manager, E-Commerce, Trust Mapping</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 3: OCCASION & USAGE MAPPING
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section" style="background:var(--surface);">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(245,166,35,0.08);">🗺️</div>
+      <div>
+        <h2>Buying Trigger & Evaluation Journey Mapping</h2>
+        <div class="study-tag">Demand Space Discovery · n=412 · 1,089 Purchase Triggers Captured</div>
+      </div>
+    </div>
+    <p class="study-intro">Security and IT ops buyers walked through their most recent vendor evaluation or tool purchase decision in dialogue form. Gather's AI moderator probed on triggering events, internal stakeholders involved, information sources consulted, and the moment that tipped their decision — surfacing 11 distinct demand spaces including 3 emergent triggers not present in existing marketing frameworks.</p>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--gold);">11</div><div class="lbl">Demand Spaces Identified</div></div>
+      <div class="kpi"><div class="val" style="color:var(--teal);">3 new</div><div class="lbl">Emergent Triggers</div></div>
+      <div class="kpi"><div class="val" style="color:var(--mars-blue);">6.3 mo</div><div class="lbl">Avg. Eval Cycle</div></div>
+      <div class="kpi"><div class="val" style="color:var(--coral);">1,089</div><div class="lbl">Trigger Moments Captured</div></div>
+    </div>
+
+    <!-- Heatmap -->
+    <div class="card">
+      <div class="card-label">Buying Trigger Heatmap — Trigger Intensity × Buyer Stage</div>
+      <table class="heatmap-table" id="heatmap"></table>
+    </div>
+
+    <!-- Demand Space Chart -->
+    <div class="data-grid g2" style="margin-top:24px;">
+      <div class="card">
+        <div class="card-label">Top Buying Triggers by Frequency</div>
+        <div class="chart-wrap"><canvas id="c3_demand"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Whitespace Opportunities</div>
+        <div style="margin-top:8px;">
+          <div style="background:rgba(245,166,35,0.08);border:1px solid rgba(245,166,35,0.2);border-radius:12px;padding:16px 18px;margin-bottom:12px;">
+            <h4 style="font-size:14px;font-weight:700;color:var(--gold);margin-bottom:4px;">🔥 "The Post-Breach Reckoning"</h4>
+            <p style="font-size:13px;line-height:1.55;color:var(--text2);">42% of buyers initiated vendor evaluations within 90 days of a security incident. Messaging framed around post-incident resilience — not prevention theater — resonates powerfully. <strong>Currently under-leveraged in Netenrich GTM.</strong></p>
+          </div>
+          <div style="background:rgba(10,186,181,0.06);border:1px solid rgba(10,186,181,0.15);border-radius:12px;padding:16px 18px;margin-bottom:12px;">
+            <h4 style="font-size:14px;font-weight:700;color:var(--teal);margin-bottom:4px;">⚡ "Tool Sprawl Breaking Point"</h4>
+            <p style="font-size:13px;line-height:1.55;color:var(--text2);">Teams averaging 14+ security tools hit a consolidation trigger. They're not shopping for another product — they want fewer dashboards. <strong>Resolution Intelligence Cloud's consolidation story is the unlock.</strong></p>
+          </div>
+          <div style="background:rgba(124,92,252,0.06);border:1px solid rgba(124,92,252,0.15);border-radius:12px;padding:16px 18px;">
+            <h4 style="font-size:14px;font-weight:700;color:var(--violet);margin-bottom:4px;">🎯 "The Talent Crunch Workaround"</h4>
+            <p style="font-size:13px;line-height:1.55;color:var(--text2);">31% of evaluations were triggered by inability to hire senior SOC analysts. Buyers seek AI-augmented ops not as innovation — but as survival. <strong>Netenrich's adaptive SOC narrative directly addresses this.</strong></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="verbatim-grid">
+      <div class="verbatim">"We got hit with a ransomware scare in Q2 and suddenly my CFO wanted to know why we had 16 security tools and still couldn't respond in under four hours. That's when the evaluation started."<div class="v-meta">— Dir. Security Ops, Logistics, Post-Incident Trigger</div></div>
+      <div class="verbatim">"I'm not looking for another vendor. I'm looking for fewer vendors. If Netenrich can replace three tools and give me a single pane, that's the pitch."<div class="v-meta">— CISO, SaaS Company, Consolidation Trigger</div></div>
+      <div class="verbatim">"We lost two Tier 3 analysts in six months and can't backfill. My team is drowning in alerts. I need AI that actually triages — not just another alert firehose."<div class="v-meta">— VP IT, Healthcare System, Talent Trigger</div></div>
+      <div class="verbatim">"The board asked for a 'cyber resilience report' after the CrowdStrike outage news cycle. I realized we didn't even have the operational data to produce one. That's when I started looking."<div class="v-meta">— CISO, Financial Services, Board Pressure Trigger</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 4: EMERGING BUYER COHORT — CLOUD-NATIVE CISOs
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(10,186,181,0.08);">⚡</div>
+      <div>
+        <h2>Cloud-Native CISO & Next-Gen Buyer Cohort</h2>
+        <div class="study-tag">Emerging Decision-Maker Preferences · n=318 · CISOs &amp; Security Leaders Under 40</div>
+      </div>
+    </div>
+    <p class="study-intro">Mobile-first conversational interviews with a younger cohort of security leaders (under 40, cloud-native background, hired post-2020). These buyers grew up on AWS, GCP, and SaaS-first stacks — they evaluate differently, trust different sources, and have fundamentally different expectations of security tooling than their predecessors.</p>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--teal);">91%</div><div class="lbl">Completion Rate</div></div>
+      <div class="kpi"><div class="val" style="color:var(--violet);">19.2 min</div><div class="lbl">Avg. Engagement</div></div>
+      <div class="kpi"><div class="val" style="color:var(--gold);">71%</div><div class="lbl">Research via Peers/Community</div></div>
+      <div class="kpi"><div class="val" style="color:var(--mars-red);">63%</div><div class="lbl">Self-Serve Trial Expected</div></div>
+    </div>
+
+    <div class="data-grid g2">
+      <div class="card">
+        <div class="card-label">Vendor Discovery Channels — Cloud-Native CISOs</div>
+        <div class="chart-wrap"><canvas id="c4_discovery"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Purchasing Value Driver Resonance</div>
+        <div class="chart-wrap"><canvas id="c4_culture"></canvas></div>
+      </div>
+    </div>
+
+    <div class="data-grid g2" style="margin-top:24px;">
+      <div class="card">
+        <div class="card-label">Vendor Affinity Index — Cloud-Native Buyers</div>
+        <div class="bar-list" style="margin-top:0;">
+          <div class="bar-item"><span class="bar-label">CrowdStrike</span><div class="bar-track"><div class="bar-fill" style="width:84%;background:var(--teal);">84</div></div></div>
+          <div class="bar-item"><span class="bar-label">Palo Alto Networks</span><div class="bar-track"><div class="bar-fill" style="width:77%;background:var(--teal);">77</div></div></div>
+          <div class="bar-item"><span class="bar-label">SentinelOne</span><div class="bar-track"><div class="bar-fill" style="width:69%;background:var(--mars-blue);">69</div></div></div>
+          <div class="bar-item"><span class="bar-label">Wiz</span><div class="bar-track"><div class="bar-fill" style="width:66%;background:var(--mars-blue);">66</div></div></div>
+          <div class="bar-item"><span class="bar-label">Netenrich</span><div class="bar-track"><div class="bar-fill" style="width:43%;background:var(--text2);">43</div></div></div>
+          <div class="bar-item"><span class="bar-label">Securonix</span><div class="bar-track"><div class="bar-fill" style="width:38%;background:var(--text2);">38</div></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-label">What Cloud-Native CISOs Say About Netenrich</div>
+        <div class="seg-row" style="margin-top:0;margin-bottom:16px;">
+          <span class="seg-tag">Knowledgeable Team</span>
+          <span class="seg-tag">Strong Ops Story</span>
+          <span class="seg-tag">Data-Driven</span>
+          <span class="seg-tag" style="background:rgba(200,16,46,0.08);color:var(--mars-red);border-color:rgba(200,16,46,0.15);">Low Brand Visibility</span>
+          <span class="seg-tag" style="background:rgba(200,16,46,0.08);color:var(--mars-red);border-color:rgba(200,16,46,0.15);">No Self-Serve Trial</span>
+        </div>
+        <div class="verbatim" style="margin-bottom:10px;">"I actually talked to a Netenrich SE at RSA and was impressed. But when I went to their site later, I couldn't find a way to try anything. I moved on to Wiz because they let me spin up a POC in 20 minutes."<div class="v-meta">— CISO, Series C Startup, Age 36</div></div>
+        <div class="verbatim">"Netenrich's tech seems solid but their brand feels like it's stuck in the managed-services era. The new CISOs I talk to haven't heard of them. That's a marketing problem, not a product problem."<div class="v-meta">— Head of Security, Cloud-Native Fintech, Age 33</div></div>
+      </div>
+    </div>
+
+    <div class="verbatim-grid">
+      <div class="verbatim">"I don't read Gartner reports anymore. I ask my CISO Slack channel. If three people I respect say a tool is legit, it goes on my shortlist. Netenrich hasn't come up in those conversations yet."<div class="v-meta">— Dir. Security Eng., E-Commerce, Age 34</div></div>
+      <div class="verbatim">"Give me an API-first product, transparent pricing on your website, and a sandbox I can break. That's my evaluation. If I have to talk to sales before I can see the product, you've already lost me."<div class="v-meta">— CISO, Digital Health, Age 31</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 5: SOC MATURITY & AI TRUST GAP
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section" style="background:var(--surface);">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(124,92,252,0.08);">🛡️</div>
+      <div>
+        <h2>SOC Maturity & AI Trust Gap Analysis</h2>
+        <div class="study-tag">Operational Readiness Psychographics · n=453 · 4 SOC Archetypes Identified</div>
+      </div>
+    </div>
+    <p class="study-intro">Security operations professionals engaged in 20+ minute conversations about their SOC maturity, AI adoption readiness, alert fatigue levels, and the specific operational workflows where they'd trust — or distrust — an AI-driven resolution engine. Four distinct SOC archetypes emerged, each with different adoption pathways for Netenrich's Resolution Intelligence Cloud.</p>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--violet);">4</div><div class="lbl">SOC Archetypes</div></div>
+      <div class="kpi"><div class="val" style="color:var(--teal);">21 min</div><div class="lbl">Avg. Conversation</div></div>
+      <div class="kpi"><div class="val" style="color:var(--gold);">67%</div><div class="lbl">Open to AI Triage</div></div>
+      <div class="kpi"><div class="val" style="color:var(--mars-red);">82%</div><div class="lbl">Report Alert Fatigue</div></div>
+    </div>
+
+    <div class="data-grid g2">
+      <div class="card">
+        <div class="card-label">AI Trust Levels by SOC Function</div>
+        <div class="chart-wrap"><canvas id="c5_trust"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-label">SOC Buyer Archetypes</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div style="background:rgba(124,92,252,0.06);border-radius:10px;padding:14px 16px;">
+            <div style="font-size:13px;font-weight:700;color:var(--violet);margin-bottom:4px;">🚀 Automation Evangelists (24%)</div>
+            <p style="font-size:12px;line-height:1.5;color:var(--text2);">Already running SOAR playbooks. Want AI to go further — autonomous triage, auto-resolution for Tier 1. Netenrich's ideal early adopter. Will champion internally.</p>
+          </div>
+          <div style="background:rgba(10,186,181,0.06);border-radius:10px;padding:14px 16px;">
+            <div style="font-size:13px;font-weight:700;color:var(--teal);margin-bottom:4px;">⚖️ Cautious Validators (36%)</div>
+            <p style="font-size:12px;line-height:1.5;color:var(--text2);">See the value of AI but need proof. Want human-in-the-loop for everything above Tier 1. Respond to case studies with measurable MTTR reduction. Netenrich's largest addressable segment.</p>
+          </div>
+          <div style="background:rgba(245,166,35,0.06);border-radius:10px;padding:14px 16px;">
+            <div style="font-size:13px;font-weight:700;color:var(--gold);margin-bottom:4px;">🏗️ Process-First Builders (23%)</div>
+            <p style="font-size:12px;line-height:1.5;color:var(--text2);">Still formalizing runbooks and escalation paths. Need foundational ops maturity before AI. Netenrich's managed services + platform bundle resonates here.</p>
+          </div>
+          <div style="background:rgba(200,16,46,0.06);border-radius:10px;padding:14px 16px;">
+            <div style="font-size:13px;font-weight:700;color:var(--mars-red);margin-bottom:4px;">😤 Burned Skeptics (17%)</div>
+            <p style="font-size:12px;line-height:1.5;color:var(--text2);">Bad experiences with AI/ML-labeled tools that underdelivered. "AI washing" has made them hostile. Require hands-on POCs and peer validation before engaging.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Need State Gaps -->
+    <div class="card" style="margin-top:24px;">
+      <div class="card-label">Need-State Gap Analysis — Importance vs. Current Satisfaction</div>
+      <div class="chart-wrap"><canvas id="c5_needs"></canvas></div>
+    </div>
+
+    <div class="verbatim-grid">
+      <div class="verbatim">"My team gets 11,000 alerts a day. We investigate maybe 300. If an AI could reliably close 80% of the noise and surface the 5% that actually matter, I'd pay almost anything for that."<div class="v-meta">— SOC Manager, Healthcare, Automation Evangelist</div></div>
+      <div class="verbatim">"I bought an 'AI-powered' SIEM two years ago. It was basically just regex rules with a chatbot skin. I'm not falling for that again without seeing it work on my data first."<div class="v-meta">— Dir. Security Ops, Banking, Burned Skeptic</div></div>
+      <div class="verbatim">"We don't even have consistent runbooks yet. Selling me AI-driven resolution is like selling a self-driving car to someone who hasn't paved a road. Help me build the road first."<div class="v-meta">— Security Ops Lead, Mid-Market Retailer, Process-First Builder</div></div>
+      <div class="verbatim">"I showed my team a demo of Netenrich's resolution workflow and two analysts literally said 'if this works, I'd stop looking for a new job.' The retention angle is real."<div class="v-meta">— CISO, Technology Company, Cautious Validator</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ADVANTAGE ═══ -->
+<section class="adv-section">
+  <div class="container">
+    <div class="s-label" style="color:var(--teal);">The Gather Advantage</div>
+    <div class="s-title">Why this is different</div>
+    <p class="s-desc">Traditional research forces a trade-off: qualitative depth or quantitative scale. Gather eliminates that trade-off.</p>
+    <div class="adv-grid">
+      <div class="adv-card"><div class="adv-n">7 days</div><h4>Speed to Insight</h4><p>From kick-off to production-ready report. No 6-week timelines.</p></div>
+      <div class="adv-card"><div class="adv-n">10×</div><h4>Signal Density</h4><p>15–20 min adaptive dialogue per respondent. Qual depth at quant scale.</p></div>
+      <div class="adv-card"><div class="adv-n">n=300+</div><h4>Stat Confidence</h4><p>Segment-level findings with quantified theme frequencies.</p></div>
+      <div class="adv-card"><div class="adv-n">AI</div><h4>Adaptive Moderation</h4><p>Every follow-up is tailored. No two conversations are the same.</p></div>
+      <div class="adv-card"><div class="adv-n">📱</div><h4>Mobile-Native</h4><p>2–3× completion rates. Respondents engage on their own time.</p></div>
+      <div class="adv-card"><div class="adv-n">📊</div><h4>Ready to Present</h4><p>Interactive dashboards. No reformatting. Walk straight into the boardroom.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section class="cta">
+  <div class="container">
+    <div class="s-label">Next Steps</div>
+    <div class="s-title">Let's scope a pilot study for Netenrich, Inc.</div>
+    <p class="s-desc">We recommend starting with a messaging concept test or competitive perception study — the two highest-leverage starting points for your GTM motion.</p>
+    <a href="mailto:jay@gatherhq.com" class="cta-btn">Let's Talk <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    <p style="font-size:13px;color:var(--text2);margin-top:16px;">Your contact: Jay Flaherty · <a href="mailto:jay@gatherhq.com" style="color:var(--teal);">jay@gatherhq.com</a></p>
+  </div>
+</section>
+
+<script>
+// ═══ CHART.JS DEFAULTS ═══
+Chart.defaults.font.family = "'DM Sans', sans-serif";
+Chart.defaults.font.size = 12;
+Chart.defaults.color = '#556377';
+Chart.defaults.plugins.legend.labels.usePointStyle = true;
+Chart.defaults.plugins.legend.labels.pointStyleWidth = 8;
+Chart.defaults.plugins.legend.labels.padding = 16;
+Chart.defaults.elements.bar.borderRadius = 4;
+
+const COLORS = {
+  blue:'#003DA5', red:'#C8102E', teal:'#0ABAB5', gold:'#F5A623',
+  coral:'#FF6B6B', violet:'#7C5CFC', deep:'#0A1E33', text2:'#556377'
+};
+
+// ═══ STUDY 1: MESSAGING CONCEPT TEST ═══
+new Chart(document.getElementById('c1_concept'), {
+  type: 'bar',
+  data: {
+    labels: ['Concept A\n"Resolution\nIntelligence"', 'Concept B\n"Autonomous\nSOC"', 'Concept C\n"Fewer Tools,\nFaster Fixes"', 'Concept D\n"Operate with\nConfidence"'],
+    datasets: [
+      {label:'Clarity', data:[73,56,69,64], backgroundColor:COLORS.blue},
+      {label:'Differentiation', data:[67,51,58,48], backgroundColor:COLORS.teal},
+      {label:'Relevance', data:[71,63,74,66], backgroundColor:COLORS.gold},
+      {label:'Demo Intent', data:[68,47,62,59], backgroundColor:COLORS.coral},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{y:{beginAtZero:true,max:100,ticks:{callback:v=>v+'%'}},x:{ticks:{font:{size:10}}}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+new Chart(document.getElementById('c1_intent'), {
+  type: 'bar',
+  data: {
+    labels: ['Definitely request demo','Probably request demo','Might consider','Probably not','Definitely not'],
+    datasets: [
+      {label:'Concept A', data:[24,44,21,8,3], backgroundColor:COLORS.blue},
+      {label:'Concept C', data:[19,43,24,10,4], backgroundColor:COLORS.teal},
+      {label:'Concept D', data:[16,39,27,13,5], backgroundColor:COLORS.gold},
+    ]
+  },
+  options: {
+    indexAxis:'y', responsive:true, maintainAspectRatio:false,
+    scales:{x:{stacked:false,ticks:{callback:v=>v+'%'}},y:{}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+// ═══ STUDY 2: BRAND SENTIMENT ═══
+// Perceptual Map dots
+const brands = [
+  {name:"Netenrich", x:57, y:34, size:38, color:COLORS.teal},
+  {name:"CrowdStrike", x:68, y:28, size:44, color:COLORS.blue},
+  {name:"Palo Alto XSIAM", x:74, y:22, size:40, color:COLORS.deep},
+  {name:"Arctic Wolf", x:42, y:40, size:36, color:COLORS.gold},
+  {name:"Securonix", x:48, y:48, size:30, color:COLORS.text2},
+  {name:"Exabeam", x:44, y:53, size:28, color:COLORS.text2},
+  {name:"Microsoft Sentinel", x:72, y:45, size:42, color:COLORS.violet},
+  {name:"Splunk", x:62, y:56, size:38, color:COLORS.coral},
+];
+const map = document.getElementById('percMap');
+brands.forEach(b => {
+  const dot = document.createElement('div');
+  dot.className = 'pm-dot';
+  dot.style.cssText = `width:${b.size}px;height:${b.size}px;background:${b.color};left:calc(${b.x}% - ${b.size/2}px);top:calc(${b.y}% - ${b.size/2}px);`;
+  dot.innerHTML = `<span class="pm-dot-label">${b.name}</span>`;
+  map.appendChild(dot);
+});
+
+new Chart(document.getElementById('c2_radar'), {
+  type: 'radar',
+  data: {
+    labels: ['Innovation', 'Trust', 'Ease of Use', 'Value for Cost', 'Support Quality', 'Integration'],
+    datasets: [
+      {label:"Netenrich", data:[72,64,61,68,77,66], borderColor:COLORS.teal, backgroundColor:'rgba(10,186,181,0.08)', pointBackgroundColor:COLORS.teal},
+      {label:"CrowdStrike", data:[83,82,71,52,68,74], borderColor:COLORS.blue, backgroundColor:'rgba(0,61,165,0.08)', pointBackgroundColor:COLORS.blue},
+      {label:"Arctic Wolf", data:[58,71,74,73,81,62], borderColor:COLORS.gold, backgroundColor:'rgba(245,166,35,0.08)', pointBackgroundColor:COLORS.gold},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{r:{beginAtZero:true,max:100,ticks:{display:false},grid:{color:'rgba(0,0,0,0.05)'},pointLabels:{font:{size:11,weight:'600'}}}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+new Chart(document.getElementById('c2_trend'), {
+  type: 'line',
+  data: {
+    labels: ['Q1 2024','Q2 2024','Q3 2024','Q4 2024','Q1 2025'],
+    datasets: [
+      {label:"Netenrich", data:[100,104,108,113,119], borderColor:COLORS.teal, backgroundColor:COLORS.teal, tension:0.3, pointRadius:4},
+      {label:"CrowdStrike", data:[100,101,99,103,105], borderColor:COLORS.blue, backgroundColor:COLORS.blue, tension:0.3, pointRadius:4},
+      {label:"Arctic Wolf", data:[100,106,111,114,118], borderColor:COLORS.gold, backgroundColor:COLORS.gold, tension:0.3, pointRadius:4},
+      {label:"Securonix", data:[100,97,94,91,88], borderColor:COLORS.coral, backgroundColor:COLORS.coral, tension:0.3, pointRadius:4},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{y:{min:82,max:125,ticks:{callback:v=>v}},x:{}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+// ═══ STUDY 3: BUYING TRIGGER HEATMAP ═══
+const heatData = {
+  rows: ['Security incident','Tool consolidation need','Talent shortage','Board/compliance pressure','Budget cycle alignment','Peer recommendation','Analyst report','Vendor outreach'],
+  cols: ['Awareness','Research','Shortlist','POC/Eval','Decision'],
+  vals: [
+    [88,72,54,38,28],
+    [34,68,82,76,71],
+    [42,58,66,74,69],
+    [76,62,48,36,52],
+    [28,44,56,68,82],
+    [22,64,78,72,58],
+    [38,72,66,42,24],
+    [18,32,28,44,36],
+  ]
+};
+const ht = document.getElementById('heatmap');
+let thead = '<tr><th></th>';
+heatData.cols.forEach(c => thead += `<th>${c}</th>`);
+thead += '</tr>';
+let tbody = '';
+heatData.rows.forEach((r,i) => {
+  tbody += `<tr><td>${r}</td>`;
+  heatData.vals[i].forEach(v => {
+    const alpha = Math.max(0.15, v/100);
+    const bg = v > 65 ? `rgba(200,16,46,${alpha})` : v > 40 ? `rgba(245,166,35,${alpha})` : `rgba(10,186,181,${alpha})`;
+    tbody += `<td style="background:${bg};">${v}</td>`;
+  });
+  tbody += '</tr>';
+});
+ht.innerHTML = thead + tbody;
+
+new Chart(document.getElementById('c3_demand'), {
+  type: 'bar',
+  data: {
+    labels: ['Security\nIncident','Tool\nConsolidation','Talent\nShortage','Board\nPressure','Budget\nCycle','Peer\nRecommendation','Analyst\nReport','Vendor\nOutreach'],
+    datasets: [{
+      data: [88,82,74,72,68,64,58,36],
+      backgroundColor: [COLORS.red, COLORS.blue, COLORS.teal, COLORS.violet, COLORS.gold, COLORS.coral, '#8B9DAF', '#8B9DAF'],
+    }]
+  },
+  options: {
+    indexAxis:'y', responsive:true, maintainAspectRatio:false,
+    scales:{x:{beginAtZero:true,ticks:{callback:v=>v+'%'}},y:{ticks:{font:{size:11}}}},
+    plugins:{legend:{display:false}}
+  }
+});
+
+// ═══ STUDY 4: CLOUD-NATIVE CISOs ═══
+new Chart(document.getElementById('c4_discovery'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Peer/Community Slack','LinkedIn','Analyst Reports','Vendor Website','Conference/RSA','Podcast/YouTube','Other'],
+    datasets: [{
+      data: [31,22,18,12,9,5,3],
+      backgroundColor: [COLORS.deep, COLORS.coral, COLORS.teal, COLORS.gold, COLORS.blue, COLORS.violet, '#ccc'],
+      borderWidth: 2, borderColor: '#fff',
+    }]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    cutout:'55%',
+    plugins:{legend:{position:'bottom',labels:{font:{size:11}}}}
+  }
+});
+
+new Chart(document.getElementById('c4_culture'), {
+  type: 'bar',
+  data: {
+    labels: ['API-First Design','Self-Serve Trial','Transparent Pricing','Peer Validation','Speed to Value','Analyst Endorsement','Brand Recognition'],
+    datasets: [
+      {label:'Importance to Buyer', data:[86,81,78,74,72,48,41], backgroundColor:COLORS.teal},
+      {label:'Netenrich Delivery', data:[62,18,24,38,57,52,34], backgroundColor:COLORS.blue},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{y:{beginAtZero:true,max:100},x:{ticks:{font:{size:10}}}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+// ═══ STUDY 5: SOC MATURITY & AI TRUST ═══
+new Chart(document.getElementById('c5_trust'), {
+  type: 'bar',
+  data: {
+    labels: ["Alert Triage\n& Filtering","Log\nCorrelation","Threat\nPrioritization","Incident\nResponse","Vulnerability\nRemediation","Policy\nEnforcement","Forensic\nAnalysis"],
+    datasets: [
+      {label:'Trust AI Fully', data:[67,58,52,31,28,22,14], backgroundColor:COLORS.teal},
+      {label:'Trust w/ Human Review', data:[24,31,36,48,42,38,34], backgroundColor:COLORS.blue},
+      {label:'Don\'t Trust AI', data:[9,11,12,21,30,40,52], backgroundColor:COLORS.coral},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{y:{beginAtZero:true,max:100,stacked:true,ticks:{callback:v=>v+'%'}},x:{stacked:true,ticks:{font:{size:10}}}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+new Chart(document.getElementById('c5_needs'), {
+  type: 'scatter',
+  data: {
+    datasets: [
+      {label:'Automated alert triage', data:[{x:94,y:38}], backgroundColor:COLORS.red, pointRadius:14},
+      {label:'Reduced MTTR', data:[{x:91,y:42}], backgroundColor:COLORS.gold, pointRadius:13},
+      {label:'Cross-tool correlation', data:[{x:86,y:31}], backgroundColor:COLORS.teal, pointRadius:12},
+      {label:'Analyst burnout prevention', data:[{x:83,y:24}], backgroundColor:COLORS.violet, pointRadius:11},
+      {label:'Compliance reporting', data:[{x:76,y:56}], backgroundColor:COLORS.blue, pointRadius:10},
+      {label:'Threat intelligence enrichment', data:[{x:72,y:47}], backgroundColor:COLORS.coral, pointRadius:10},
+      {label:'Executive dashboards', data:[{x:64,y:52}], backgroundColor:'#8B9DAF', pointRadius:9},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{
+      x:{title:{display:true,text:'Importance to SOC Teams →',font:{weight:'600'}},min:50,max:100},
+      y:{title:{display:true,text:'Current Satisfaction →',font:{weight:'600'}},min:15,max:65}
+    },
+    plugins:{
+      legend:{position:'bottom',labels:{font:{size:10},padding:10}},
+      tooltip:{callbacks:{label:ctx=>`${ctx.dataset.label}: Importance ${ctx.parsed.x}, Satisfaction ${ctx.parsed.y}`}}
+    }
+  }
+});
+</script>
+</body>
+</html>
